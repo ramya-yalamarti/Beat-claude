@@ -1,0 +1,26 @@
+==========================================================================
+  MONTHLY INFRA COST MODEL   (workload: 1.50B events/mo)
+==========================================================================
+  component                              $/month   note
+  ----------------------------------------------------------------------
+  DynamoDB (writes)                        3,750   3000M WRU (2/event)
+  NAT / egress / observability             1,500   [assumed] lump
+  ElastiCache Redis                          495   3x cache.r6g.large
+  Fargate collector fleet                    288   ~8 vCPU / 16 GB avg
+  Kinesis Data Streams (shards)              164   15 shards x 730h
+  DynamoDB (reads+storage)                   125   dashboard reads + 300GB
+  Lambda (compute)                            75   4.5M GB-s
+  Kinesis Firehose                            44   1,500 GB/mo
+  S3 storage                                  34   ~1,500 GB (90d, compressed)
+  Kinesis Data Streams (PUT units)            21   1.50B events
+  Lambda (requests)                           12   60.0M invokes @ batch 25
+  ----------------------------------------------------------------------
+  TOTAL                                    6,509
+  BUDGET CEILING                          50,000
+  HEADROOM                                43,491   (87% under)
+==========================================================================
+  Takeaway: infra is NOT the binding constraint at 50M/day; the
+  design lands well under budget. The real ceiling is the 2-engineer,
+  3-month team capacity -> favor managed services over self-hosted.
+  Numbers move most on: DynamoDB write pattern and Kinesis shard count.
+==========================================================================

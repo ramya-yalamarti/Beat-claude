@@ -1,0 +1,28 @@
+# captured 2026-07-03T05:56:56Z on Linux 6.18.5, python Python 3.11.15
+### RUN A: WITH spill (proposed) ###
+====================================================================
+  spill_enabled=True  spike_mult=10.0x  base_rate=4000.0/s
+====================================================================
+  produced          : 60,000
+  processed         : 60,000
+  dropped (LOST)    : 0   (0.0%)
+  latency p50/p95/p99/max (s): 0.001/1.31/1.48/1.525
+  effective throughput: 4,836.2/s
+  drain time        : 12.41s
+  segment triggers  : 2 (viewed /pricing 3x)
+  identities stitched: 2,864
+====================================================================
+
+### RUN B: WITHOUT spill (current system) ###
+====================================================================
+  spill_enabled=False  spike_mult=10.0x  base_rate=4000.0/s
+====================================================================
+  produced          : 60,000
+  processed         : 51,649
+  dropped (LOST)    : 8,351   (13.918%)
+  latency p50/p95/p99/max (s): 0.001/0.166/0.209/0.21
+  effective throughput: 4,163.1/s
+  drain time        : 12.41s
+  segment triggers  : 1 (viewed /pricing 3x)
+  identities stitched: 2,794
+====================================================================
